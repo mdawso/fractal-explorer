@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bq6v1boa1drgn"]
+
+[ext_resource type="Script" uid="uid://bjel6a76utq6q" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Shader" uid="uid://j00t0wu0cjex" path="res://mandelbrot.gdshader" id="1_ig7tw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0xm2m"]
+shader = ExtResource("1_ig7tw")
+shader_parameter/graph_x_bounds = Vector2(-2, 1)
+shader_parameter/graph_y_bounds = Vector2(-1, 1)
+shader_parameter/max_iterations = 75
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_h2yge"]
+
+[node name="Main" type="Node2D" unique_id=1015714967]
+script = ExtResource("1_0xm2m")
+
+[node name="MandelTexture" type="CanvasLayer" parent="." unique_id=421492540]
+
+[node name="TextureRect" type="TextureRect" parent="MandelTexture" unique_id=503849304]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_0xm2m")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("PlaceholderTexture2D_h2yge")
+
+[node name="DebugInfo" type="CanvasLayer" parent="." unique_id=2074136115]
+
+[node name="Control" type="Control" parent="DebugInfo" unique_id=1001088731]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DebugInfo/Control" unique_id=914791135]
+layout_mode = 0
+offset_right = 166.0
+offset_bottom = 40.0
+
+[node name="Bounds" type="Label" parent="DebugInfo/Control/VBoxContainer" unique_id=1375009329]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MaxIters" type="Label" parent="DebugInfo/Control/VBoxContainer" unique_id=213915472]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Centre" type="Label" parent="DebugInfo/Control/VBoxContainer" unique_id=2115148295]
+unique_name_in_owner = true
+layout_mode = 2
